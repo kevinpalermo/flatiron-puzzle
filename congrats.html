@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congratulations</title>
+<meta name="claude:search" content="A celebration screen for solving a puzzle hunt. A large gold CONGRATULATIONS headline sits over a black night sky full of animated fireworks bursting in gold, white, red and teal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e6d3a0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:#fff;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;pointer-events:none}
+h1{margin:0;font:500 clamp(26px,8.4vw,92px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 24px rgba(0,0,0,.9),0 0 2px #000}
+p{margin:18px 0 0;font:17px/1.5 Lato,Helvetica,Arial,sans-serif;color:#ddd;text-shadow:0 0 12px #000}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <h1>CONGRATULATIONS</h1>
+  <p>You cracked it.</p>
+</main>
+<script>{
+const subject="Offer of Employment: Kevin Palermo";
+const body=["Dear Kevin,","",
+"After careful review of your application (which, admittedly, involved decoding a cipher, watching a recruitment video, solving a slide puzzle and reading some fan fiction), we are delighted to offer you a position with our organization.","",
+"Position: ________________",
+"Start date: ________________",
+"Annual salary: $________________ (negotiable, upward only)",
+"Benefits: Full health coverage, generous paid time off, and a turkey on rye whenever you want one (mayo optional, no judgment)","",
+"Your talents in puzzle design, web development and Spider-Man trivia make it clear that losing you to a competitor would be a grave mistake. And unlike the Daily Bullhorn, we pay our photographers.","",
+"Please let us know at your earliest convenience whether you accept. We can't wait to have you on the team.","",
+"Sincerely,","________________"].join("\n");
+const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("kevpalermo@gmail.com")+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+const DELAY=7000;
+setTimeout(()=>{location.href=gmail},DELAY);
+
+const cv=document.getElementById("sky"),cx=cv.getContext("2d");
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+const colors=["#f4e4b0","#ffffff","#e8b44a","#ff5a4e","#5fd3c6","#ffd36e"];
+const rockets=[],sparks=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function launch(){rockets.push({x:rnd(W*.15,W*.85),y:H,vx:rnd(-1,1),vy:-Math.sqrt(2*.18*rnd(H*.5,H*.82)),c:colors[Math.floor(Math.random()*colors.length)]})}
+function burst(r){const n=Math.round(rnd(60,100)),sp=rnd(3,6);for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=sp*rnd(.6,1);sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:rnd(.009,.016),c:Math.random()<.2?"#fff":r.c})}}
+function still(){cx.fillStyle="#000";cx.fillRect(0,0,W,H);for(let k=0;k<5;k++){const r={x:rnd(W*.1,W*.9),y:rnd(H*.1,H*.5),c:colors[k%colors.length]};for(let i=0;i<70;i++){const a=Math.PI*2*i/70,d=rnd(30,90);cx.fillStyle=r.c;cx.fillRect(r.x+Math.cos(a)*d,r.y+Math.sin(a)*d,2,2)}}}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){still();addEventListener("resize",still)}
+else{
+  let t=0;
+  function frame(){
+    cx.fillStyle="rgba(0,0,0,0.16)";cx.fillRect(0,0,W,H);
+    if(t++%28===0||Math.random()<.02)launch();
+    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.18;cx.fillStyle=r.c;cx.fillRect(r.x-1.5,r.y-1.5,3,3);if(r.vy>=-1){burst(r);rockets.splice(i,1)}}
+    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vx*=.985;s.vy=s.vy*.985+.06;s.life-=s.d;if(s.life<=0){sparks.splice(i,1);continue}cx.globalAlpha=s.life;cx.fillStyle=s.c;cx.fillRect(s.x-1.5,s.y-1.5,3,3)}
+    cx.globalAlpha=1;requestAnimationFrame(frame)}
+  for(let k=0;k<3;k++)setTimeout(launch,k*250);
+  requestAnimationFrame(frame);
+}
+}</script>
+</body>
+</html>
