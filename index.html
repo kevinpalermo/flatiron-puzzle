@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer opens a joke job offer email. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
@@ -27,6 +27,12 @@ button{background:#fff;color:#212121;border:1px solid #fff;border-radius:4px;pad
 button:hover{background:transparent;color:#fff}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .msg{min-height:1.75em;margin:14px 0 0;text-align:center;color:var(--muted)}
+.offer{text-align:center;margin-top:12px}
+.offer p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.offer .small{margin:10px 0 0;font-size:14px}
+a.cta{display:block;background:#fff;color:#212121;border:1px solid #fff;border-radius:4px;padding:12px;min-height:46px;text-transform:uppercase;letter-spacing:1.75px;font-size:14px;text-decoration:none}
+a.cta:hover{background:transparent;color:#fff}
+a.cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .msg.ok{color:var(--gold);font:500 clamp(22px,4vw,28px)/1.3 "Playfair Display",Georgia,serif}
 input.ok{border-color:var(--gold);color:var(--gold)}
 .hints{margin-top:40px;text-align:center}
@@ -76,6 +82,11 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       <button type="submit">Submit</button>
     </div>
     <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <div id="offer" class="offer" hidden>
+      <p>Your offer letter is ready. If your email didn't open on its own, use the button.</p>
+      <a id="offerBtn" class="cta" href="#">Open offer letter</a>
+      <p class="small">It goes to kevpalermo@gmail.com</p>
+    </div>
   </form>
   <section class="hints">
     <button type="button" id="hintBtn" class="ghost" aria-expanded="false" aria-controls="hintPanel">Ask for hint</button>
@@ -99,6 +110,19 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </main>
 <script>{
 const H="1c1i6nlijhp";
+const subject="Offer of Employment: Kevin Palermo";
+const body=["Dear Kevin,","",
+"After careful review of your application (which, admittedly, involved decoding a cipher, watching a recruitment video, solving a slide puzzle and reading some fan fiction), we are delighted to offer you a position with our organization.","",
+"Position: ________________",
+"Start date: ________________",
+"Annual salary: $________________ (negotiable, upward only)",
+"Benefits: Full health coverage, generous paid time off, and a turkey on rye whenever you want one (mayo optional, no judgment)","",
+"Your talents in puzzle design, web development and Spider-Man trivia make it clear that losing you to a competitor would be a grave mistake. And unlike the Daily Bullhorn, we pay our photographers.","",
+"Please let us know at your earliest convenience whether you accept. We can't wait to have you on the team.","",
+"Sincerely,","________________"].join("\r\n");
+const mail="mailto:kevpalermo@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+const offer=document.getElementById("offer");
+document.getElementById("offerBtn").href=mail;
 const f=document.getElementById("f"),a=document.getElementById("answer"),m=document.getElementById("msg");
 function sha(t,seed=7){let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(const c of t){const k=c.charCodeAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
 f.addEventListener("submit",e=>{
@@ -109,6 +133,8 @@ f.addEventListener("submit",e=>{
   m.className=ok?"msg ok":"msg";
   a.classList.toggle("ok",ok);
   m.textContent=ok?"Correct. Well solved.":"Not quite. Try again.";
+  offer.hidden=!ok;
+  if(ok){try{location.href=mail}catch(_){}}
 });
 a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
 }</script>
