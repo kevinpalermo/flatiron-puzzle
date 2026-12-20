@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
@@ -44,22 +44,25 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </head>
 <body>
 <main>
-  <svg class="logo" viewBox="0 0 720 280" role="img" aria-label="KP monogram in gold art-deco lines">
+  <svg class="logo" viewBox="0 0 720 310" role="img" aria-label="KP monogram in gold art-deco lines, inside open rings">
     <defs>
       <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
       <linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
-      <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecd6"/><stop offset="1" stop-color="#b39556"/></linearGradient>
+      <linearGradient id="gc" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="305"><stop offset="0" stop-color="#f4ecd6"/><stop offset="1" stop-color="#a88a4c"/></linearGradient>
     </defs>
     <g fill="none" stroke-linecap="square">
-      <path d="M24 128H262M46 152H262" stroke="url(#gl)" stroke-width="5"/>
-      <path d="M572 128H698M572 152H676" stroke="url(#gr)" stroke-width="5"/>
-      <g id="kp" stroke-linejoin="miter">
+      <path d="M24 143H218M46 167H218" stroke="url(#gl)" stroke-width="5"/>
+      <path d="M534 143H698M534 167H676" stroke="url(#gr)" stroke-width="5"/>
+      <path id="rings" d="M488.9 223.5A146 146 0 1 1 488.9 86.5M462.8 224.3A124 124 0 1 1 462.8 85.7"/>
+      <g id="kp" transform="translate(360 155) scale(0.7) translate(-382 -140)" stroke-linejoin="miter">
         <path d="M276 36V244M276 142L346 36M298 110L358 244"/>
         <path d="M392 244V36H436A52 52 0 0 1 436 140H392"/>
-        <path d="M436 140H540M516 118L544 140L516 162"/>
+        <path d="M436 140H600M572 116L604 140L572 164"/>
       </g>
-      <use href="#kp" stroke="url(#gc)" stroke-width="16"/>
-      <use href="#kp" stroke="#000" stroke-width="6"/>
+      <use href="#rings" stroke="url(#gc)" stroke-width="12"/>
+      <use href="#rings" stroke="#000" stroke-width="4.5"/>
+      <use href="#kp" stroke="url(#gc)" stroke-width="17"/>
+      <use href="#kp" stroke="#000" stroke-width="6.4"/>
     </g>
   </svg>
 
