@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco emblem with a keyhole and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
@@ -44,23 +44,23 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </head>
 <body>
 <main>
-  <svg class="logo" viewBox="0 0 720 280" role="img" aria-label="Gold art-deco emblem with a keyhole">
+  <svg class="logo" viewBox="0 0 720 280" role="img" aria-label="KP monogram in gold art-deco lines">
     <defs>
       <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
       <linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
       <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecd6"/><stop offset="1" stop-color="#b39556"/></linearGradient>
     </defs>
-    <g fill="none" stroke-width="5" stroke-linecap="square">
-      <path d="M20 128H250M44 152H250" stroke="url(#gl)"/>
-      <path d="M470 128H700M470 152H676" stroke="url(#gr)"/>
-      <g stroke="url(#gc)">
-        <circle cx="360" cy="140" r="118"/>
-        <path d="M360 38A102 102 0 1 1 258 140"/>
-        <path d="M360 224A84 84 0 1 1 444 140"/>
-        <path d="M250 128H300M250 152H300M420 128H470M420 152H470"/>
+    <g fill="none" stroke-linecap="square">
+      <path d="M24 128H262M46 152H262" stroke="url(#gl)" stroke-width="5"/>
+      <path d="M572 128H698M572 152H676" stroke="url(#gr)" stroke-width="5"/>
+      <g id="kp" stroke-linejoin="miter">
+        <path d="M276 36V244M276 142L346 36M298 110L358 244"/>
+        <path d="M392 244V36H436A52 52 0 0 1 436 140H392"/>
+        <path d="M436 140H540M516 118L544 140L516 162"/>
       </g>
+      <use href="#kp" stroke="url(#gc)" stroke-width="16"/>
+      <use href="#kp" stroke="#000" stroke-width="6"/>
     </g>
-    <path d="M360 98a24 24 0 0 0-13 44l-9 46h44l-9-46a24 24 0 0 0-13-44z" fill="url(#gc)"/>
   </svg>
 
   <p>The Flatiron District takes its name from the distinctive building at 175 Fifth Avenue. The building has had many famous tenants over the years, but modern audiences may know it best for a fictional one: the office where a friendly neighborhood hero worked his day job (well, freelanced).</p>
