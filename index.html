@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer plays music and shows a YOU DID IT! celebration with fireworks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page that opens with an italic quote. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer plays music and shows a YOU DID IT! celebration with fireworks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--muted:#b9b2a3;--gold:#d9c79a}
 *{box-sizing:border-box;min-width:0}
@@ -16,6 +16,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Lato,Helvetic
 main{max-width:800px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left,0px)) 48px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .logo{width:100%;height:auto;display:block;margin:0 auto 48px;max-width:720px}
 p{margin:0 0 16px;font-size:17px}
+.epi{margin:0 auto 36px;max-width:600px;text-align:center}
+.epi blockquote{margin:0;font:italic 400 clamp(18px,2.4vw,21px)/1.55 "Playfair Display",Georgia,serif;color:#eee}
+.epi figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .cipher{font:500 clamp(22px,4vw,28px)/1.3 "Playfair Display",Georgia,serif;color:var(--ink);text-align:center;letter-spacing:.04em;margin:8px 0 28px;overflow-wrap:anywhere}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 input{width:100%;background:transparent;color:#fff;border:1px solid #fff;border-radius:4px;padding:12px 14px;font:16px Lato,Helvetica,Arial,sans-serif;min-height:46px}
@@ -74,6 +77,10 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     </g>
   </svg>
 
+  <figure class="epi">
+    <blockquote>New York is a beautiful city, one with magnificent architecture and ambitious people. It is such a shame that I will die multiple decades before it is founded.</blockquote>
+    <figcaption>— Blaise de Vigenère</figcaption>
+  </figure>
   <p>The Flatiron District takes its name from the distinctive building at 175 Fifth Avenue. The building has had many famous tenants over the years, but modern audiences may know it best for a fictional one: the office where a friendly neighborhood hero worked his day job (well, freelanced).</p>
   <p>Find the name of the business where this hero worked. The instrument referenced in its title will give you the key to this challenge.</p>
   <div class="cipher" aria-label="Encoded clue">ccz.wc/icxp-ofpoy</div>
