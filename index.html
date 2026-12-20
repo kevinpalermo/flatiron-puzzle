@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flatiron puzzle</title>
+<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco emblem with a keyhole and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--muted:#b9b2a3;--gold:#d9c79a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Lato,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:800px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left,0px)) 48px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.logo{width:100%;height:auto;display:block;margin:0 auto 48px;max-width:720px}
+p{margin:0 0 16px;font-size:17px}
+.cipher{font:500 clamp(22px,4vw,28px)/1.3 "Playfair Display",Georgia,serif;color:var(--ink);text-align:center;letter-spacing:.04em;margin:8px 0 28px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{width:100%;background:transparent;color:#fff;border:1px solid #fff;border-radius:4px;padding:12px 14px;font:16px Lato,Helvetica,Arial,sans-serif;min-height:46px}
+input::placeholder{color:#8a8476}
+input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+button{background:#fff;color:#212121;border:1px solid #fff;border-radius:4px;padding:0 20px;min-height:46px;font:14px Lato,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:1.75px;cursor:pointer}
+button:hover{background:transparent;color:#fff}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.msg{min-height:1.75em;margin:14px 0 0;text-align:center;color:var(--muted)}
+.msg.ok{color:var(--gold);font:500 clamp(22px,4vw,28px)/1.3 "Playfair Display",Georgia,serif}
+input.ok{border-color:var(--gold);color:var(--gold)}
+.hints{margin-top:40px;text-align:center}
+button.ghost{background:transparent;color:#fff;border:1px solid #6f6a60;min-width:180px}
+button.ghost:hover{border-color:#fff}
+#hintPanel{margin-top:20px;text-align:left}
+#hintPanel label{display:block;font:500 20px/1.3 "Playfair Display",Georgia,serif;margin-bottom:10px}
+select{width:100%;min-height:46px;background:#000;color:#fff;border:1px solid #fff;border-radius:4px;padding:10px 12px;font:16px Lato,Helvetica,Arial,sans-serif}
+select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hint{margin:16px 0 0;padding:14px 16px;border-left:2px solid var(--gold);background:#111;color:#eee}
+.hint:empty{display:none}
+.hint-img{display:block;width:100%;height:auto;margin-top:16px;border-radius:4px}
+.hint-img[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 720 280" role="img" aria-label="Gold art-deco emblem with a keyhole">
+    <defs>
+      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
+      <linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#5a4519"/><stop offset="1" stop-color="#efe4c4"/></linearGradient>
+      <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecd6"/><stop offset="1" stop-color="#b39556"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-width="5" stroke-linecap="square">
+      <path d="M20 128H250M44 152H250" stroke="url(#gl)"/>
+      <path d="M470 128H700M470 152H676" stroke="url(#gr)"/>
+      <g stroke="url(#gc)">
+        <circle cx="360" cy="140" r="118"/>
+        <path d="M360 38A102 102 0 1 1 258 140"/>
+        <path d="M360 224A84 84 0 1 1 444 140"/>
+        <path d="M250 128H300M250 152H300M420 128H470M420 152H470"/>
+      </g>
+    </g>
+    <path d="M360 98a24 24 0 0 0-13 44l-9 46h44l-9-46a24 24 0 0 0-13-44z" fill="url(#gc)"/>
+  </svg>
+
+  <p>The Flatiron District takes its name from the distinctive building at 175 Fifth Avenue. The building has had many famous tenants over the years, but modern audiences may know it best for a fictional one: the office where a friendly neighborhood hero worked his day job (well, freelanced).</p>
+  <p>Find the name of the business where this hero worked. The instrument referenced in its title will give you the key to this challenge.</p>
+  <div class="cipher" aria-label="Encoded clue">ccz.wc/icxp-ofpoy</div>
+  <form id="f" novalidate>
+    <label class="sr" for="answer">Your answer</label>
+    <div class="row">
+      <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here">
+      <button type="submit">Submit</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <section class="hints">
+    <button type="button" id="hintBtn" class="ghost" aria-expanded="false" aria-controls="hintPanel">Ask for hint</button>
+    <div id="hintPanel" hidden>
+      <label for="stuck">Where are you stuck?</label>
+      <select id="stuck">
+        <option value="">Choose one</option>
+        <option value="1">I don't know what the name of the business you're talking about is</option>
+        <option value="2">I know the name of the business, but I don't know what to do with it</option>
+        <option value="3">I figured out what to do and I'm at the website now. What should I do here?</option>
+        <option value="video">I've watched the video. What do I do now?</option>
+        <option value="skip">I can't solve the slide puzzle, or I just don't want to.</option>
+        <option value="4">I solved the slide puzzle but I don't know what I should do with it</option>
+        <option value="5">I found the story but I can't figure out what I need to find.</option>
+      </select>
+      <p id="hint" class="hint" aria-live="polite"></p>
+      <img id="hintImg" class="hint-img" src="images/slide-solution.webp" width="2000" height="1200" alt="The solved slide puzzle: a grid of fifteen Arachnoman photos" loading="lazy" hidden>
+    </div>
+  </section>
+</main>
+<script>{
+const H="27r8i540wbj";
+const f=document.getElementById("f"),a=document.getElementById("answer"),m=document.getElementById("msg");
+function sha(t,seed=7){let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(const c of t){const k=c.charCodeAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
+f.addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=a.value.toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(!v){m.className="msg";m.textContent="";return}
+  const ok=sha(v)===H;
+  m.className=ok?"msg ok":"msg";
+  a.classList.toggle("ok",ok);
+  m.textContent=ok?"Correct. Well solved.":"Not quite. Try again.";
+});
+a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
+}</script>
+<script>{
+const hints={
+  "1":"Think about who that friendly neighborhood hero is when he isn't in costume. Where did he sell his photos? In the movies, its offices are in this very building.",
+  "2":"The business is the Daily Bugle, so the instrument is a bugle. Use BUGLE as the key to decode the line above with a Vigenère cipher. Shift letters only and leave the punctuation where it is.",
+  "3":"Look closely at the link you decoded: it says \u201chire-kevin.\u201d Where on a newspaper's site would you go to get hired?",
+  "video":"Do what G. Gordon said. Shoot an email to the fired photographer.",
+  "4":"Take a look at how the photos of Arachnoman are arranged. They spell out the name of a website that will be very familiar to you if you never got laid in high school.",
+  "5":"Hint coming soon."
+};
+const b=document.getElementById("hintBtn"),pn=document.getElementById("hintPanel"),sel=document.getElementById("stuck"),out=document.getElementById("hint");
+b.addEventListener("click",()=>{const open=pn.hidden;pn.hidden=!open;b.setAttribute("aria-expanded",open);if(open)sel.focus()});
+const img=document.getElementById("hintImg");
+const show=()=>{out.textContent=hints[sel.value]||"";img.hidden=sel.value!=="skip";if(sel.value){pn.hidden=false;b.setAttribute("aria-expanded","true")}};
+sel.addEventListener("change",show);
+addEventListener("DOMContentLoaded",show);
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
