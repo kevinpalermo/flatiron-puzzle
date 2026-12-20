@@ -45,6 +45,8 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ptext{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;pointer-events:none}
 .ptext h2{margin:0;font:500 clamp(40px,11vw,120px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.04em;color:#e6d3a0;text-shadow:0 0 24px rgba(0,0,0,.9),0 0 2px #000}
+.playbtn{margin-top:28px;pointer-events:auto;background:#fff;color:#212121;border:1px solid #fff}
+.playbtn[hidden]{display:none}
 .ptext p{margin:22px auto 0;max-width:34ch;font-size:clamp(17px,2.4vw,22px);line-height:1.5;color:#eee;text-shadow:0 0 12px #000,0 0 2px #000}
 </style>
 </head>
@@ -108,6 +110,7 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   <div class="ptext">
     <h2>YOU DID IT!</h2>
     <p>I am proud of you and I apologize for making you read softcore slash fiction.</p>
+    <button type="button" id="playBtn" class="playbtn" hidden>Play music</button>
   </div>
 </section>
 <audio id="song" src="audio/vengabus.mp3" preload="auto"></audio>
@@ -165,8 +168,14 @@ f.addEventListener("submit",e=>{
   if(ok){
     a.disabled=true;
     const song=document.getElementById("song");
-    song.play().catch(()=>{const go=()=>{song.play().catch(()=>{});removeEventListener("pointerdown",go)};addEventListener("pointerdown",go)});
-    setTimeout(()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();setTimeout(()=>{location.href=gmail},7000)},1200);
+    const pb=document.getElementById("playBtn");
+    const tryPlay=()=>song.play().then(()=>{pb.hidden=true}).catch(()=>{pb.hidden=false});
+    tryPlay();
+    pb.addEventListener("click",tryPlay);
+    document.getElementById("party").addEventListener("pointerdown",()=>{if(song.paused)tryPlay()});
+    setTimeout(()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();
+      setTimeout(()=>{if(song.paused)pb.hidden=false},1500);
+      setTimeout(()=>{location.href=gmail},7000)},1200);
   }
 });
 a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
