@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page that opens with an italic quote. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer plays music and shows a YOU DID IT! celebration with fireworks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page that opens with an italic quote. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer plays music and shows a YOU DID IT! celebration with fireworks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, with a gentle nudge or the full answer for each stage. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -43,6 +43,11 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .hint:empty{display:none}
 .hint-img{display:block;width:100%;height:auto;margin-top:16px;border-radius:4px}
 .hint-img[hidden]{display:none}
+.hint a{color:var(--gold);word-break:break-all}
+.levels{display:flex;gap:12px;margin-top:16px}
+.levels[hidden]{display:none}
+.levels button{flex:1;min-width:0}
+.levels button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 #party{position:fixed;inset:0;background:#000;z-index:10}
 #party[hidden]{display:none}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -81,7 +86,8 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     <blockquote>“New York is a beautiful city, one with magnificent architecture and ambitious people. It is such a shame that I will die multiple decades before it is founded.”</blockquote>
     <figcaption>— Blaise de Vigenère</figcaption>
   </figure>
-  <p>The Flatiron District takes its name from the distinctive building at 175 Fifth Avenue. The building has had many famous tenants over the years, but modern audiences may know it best for a fictional one: the office where a friendly neighborhood hero worked his day job (well, freelanced).</p>
+  <p>The Flatiron District takes its name from the distinctive building at 175 Fifth Avenue.</p>
+  <p>While the building has had many famous tenants, modern audiences would recognize it as the office where a friendly neighborhood hero worked his day job (well, freelanced).</p>
   <p>Find the name of the business where this hero worked. The instrument referenced in its title will give you the key to unlocking this challenge. But in order to finish it completely, you'll need to find a job first.</p>
   <div class="cipher" aria-label="Encoded clue">ccz.wc/icxp-ofpoy</div>
   <form id="f" novalidate>
@@ -102,13 +108,19 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         <option value="2">I know the name of the business, but I don't know what to do with it</option>
         <option value="3">I figured out what to do and I'm at the website now. What should I do here?</option>
         <option value="video">I've watched the video. What do I do now?</option>
-        <option value="skip">I can't solve the slide puzzle, or I just don't want to.</option>
-        <option value="4">I solved the slide puzzle but I don't know what I should do with it</option>
-        <option value="ao3">I'm at the site but I don't know where I'm supposed to go.</option>
-        <option value="5">I found the story but I can't figure out what I need to find.</option>
+        <option value="email">I emailed the photographer. Now what?</option>
+        <option value="skip">I can't solve the loopover puzzle, or I just don't want to</option>
+        <option value="4">I solved the loopover puzzle but I don't know what I should do with it</option>
+        <option value="ao3">I'm at the site but I don't know where I'm supposed to go</option>
+        <option value="5">I found the story but I can't figure out what I need to find</option>
+        <option value="final">I think I have the final answer. Where does it go?</option>
       </select>
+      <div id="levels" class="levels" hidden>
+        <button type="button" class="ghost" data-level="0">Help me a little</button>
+        <button type="button" class="ghost" data-level="1">Just give it to me</button>
+      </div>
       <p id="hint" class="hint" aria-live="polite"></p>
-      <img id="hintImg" class="hint-img" src="images/slide-solution.webp" width="2000" height="1200" alt="The solved slide puzzle: a grid of fifteen Arachnoman photos" loading="lazy" hidden>
+      <img id="hintImg" class="hint-img" src="images/slide-solution.webp" width="2000" height="1200" alt="The solved puzzle: a grid of fifteen Arachnoman photos" loading="lazy" hidden>
     </div>
   </section>
 </main>
@@ -184,18 +196,27 @@ a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""}
 }</script>
 <script>{
 const hints={
-  "1":"Spider-Man has multiple side jobs, but only one that has been portrayed as having offices in the Flatiron Building.",
-  "2":"The business is the Daily Bugle, so the instrument is a bugle. Use BUGLE as the key to decode the line above with a Vigenère cipher. Shift letters only and leave the punctuation where it is.",
-  "3":"Fully explore the Daily Bullhorn's website. Look at the very bottom of the page. Anything interesting there?",
-  "video":"Do what G. Gordon said. Shoot an email to the fired photographer.",
-  "4":"Take a look at how the photos of Arachnoman are arranged. They spell out the name of a website that will be very familiar to you if you never got laid in high school.",
-  "ao3":"You should now be at a website called AO3 (Archive of Our Own). You may have recently met someone with an account on there. See what happens if you enter their pen name into the search bar.",
-  "5":"Read the story carefully. Pay close attention to how each paragraph begins."
+  "1":["Tobey Maguire, Andrew Garfield, and Tom Holland have all portrayed the same hero, but only Tobey Maguire was seen working for this newspaper.", "The business you're looking for is The Daily Bugle, the newspaper where Peter Parker works as a freelance photographer."],
+  "2":["Read the quote at the top of the page and do some research on the man who it's attributed to. It might help you understand the link at the bottom of the page.", "The link at the bottom of the page is a Vigenère cipher, as hinted at with the quote at the top. Run through the cipher using BUGLE as the keyword, the link decrypts to \"bit.ly/hire-kevin.\" Follow this link to the next part of this puzzle."],
+  "3":["There's a lot to explore on the Daily Bullhorn's website, but only some of it is clickable. If you're at my Venmo account, you've gone too far. Feel free to send me money though.", "Click the Careers link at the bottom of the page. It will take you to a posting for a Freelance Photographer with a video."],
+  "video":["Follow Mr. Charleston's instructions.", "At 1:35 in the video, we briefly see \"patrickporterphotography@gmail.com\" on a yellow legal pad. Send an email to that address."],
+  "email":["Be patient. You should hear back within a minute.", "The response from Patrick contains a link to his Drive full of photos. Follow that link. If you did not receive a response, the link is here: https://kevinpalermo.github.io/porter-archive/"],
+  "skip":["The correct solution for the puzzle has all the dates in order, with the months referring to the rows and the dates referring to the columns (in other words, put January 1 in the top left and March 5 in the bottom right).", "Here's the completed puzzle:"],
+  "4":["Take a look at how the photos of Arachnoman are arranged. They spell out the name of a website that will be very familiar to you if you never got laid in high school.", "The photos spell out AO3, short for Archive of Our Own. Go to ao3.org."],
+  "ao3":["You may have recently met someone with an account on there. See what happens if you enter their pen name into the search bar.", "At 1:23 in G. Gordon Charleston's video, he shows some text of his Arachnoman fanfiction \"Entangled,\" written under the pseudonym \"TrappedInHisWeb.\" Searching that name on AO3 will bring you to this link: https://archiveofourown.org/works/98231196"],
+  "5":["Read the story carefully. Pay close attention to how each paragraph begins.", "The first letters of each paragraph spell out THEANSWERISTABLOID."],
+  "final":["Enter \"Tabloid\" into the box above."]
 };
 const b=document.getElementById("hintBtn"),pn=document.getElementById("hintPanel"),sel=document.getElementById("stuck"),out=document.getElementById("hint");
+const img=document.getElementById("hintImg"),lv=document.getElementById("levels"),lb=[...lv.querySelectorAll("button")];
 b.addEventListener("click",()=>{const open=pn.hidden;pn.hidden=!open;b.setAttribute("aria-expanded",open);if(open)sel.focus()});
-const img=document.getElementById("hintImg");
-const show=()=>{out.textContent=hints[sel.value]||"";img.hidden=sel.value!=="skip";if(sel.value){pn.hidden=false;b.setAttribute("aria-expanded","true")}};
+const put=t=>{out.textContent="";t.split(/(https:\/\/\S+[^\s.,])/).forEach((x,i)=>{if(i%2){const a=document.createElement("a");a.href=a.textContent=x;a.target="_blank";a.rel="noopener";out.append(a)}else out.append(x)})};
+const reveal=n=>{const h=hints[sel.value];put(h?h[n]:"");img.hidden=!(sel.value==="skip"&&n===1);lb.forEach((x,i)=>x.setAttribute("aria-pressed",i===n))};
+const show=()=>{const h=hints[sel.value];out.textContent="";img.hidden=true;lb.forEach(x=>x.setAttribute("aria-pressed","false"));
+  if(!h){lv.hidden=true;return}
+  pn.hidden=false;b.setAttribute("aria-expanded","true");
+  if(h.length===1){lv.hidden=true;put(h[0])}else lv.hidden=false};
+lb.forEach((x,i)=>x.addEventListener("click",()=>reveal(i)));
 sel.addEventListener("change",show);
 addEventListener("DOMContentLoaded",show);
 }</script>
