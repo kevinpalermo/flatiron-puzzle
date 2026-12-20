@@ -117,16 +117,10 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <script>{
 const H="1c1i6nlijhp";
 
-const subject="Offer of Employment: Kevin Palermo";
+const subject="Offer of Employment";
 const body=["Dear Kevin,","",
-"After careful review of your application (which, admittedly, involved decoding a cipher, watching a recruitment video, solving a slide puzzle and reading some fan fiction), we are delighted to offer you a position with our organization.","",
-"Position: ________________",
-"Start date: ________________",
-"Annual salary: $________________ (negotiable, upward only)",
-"Benefits: Full health coverage, generous paid time off, and a turkey on rye whenever you want one (mayo optional, no judgment)","",
-"Your talents in puzzle design, web development and Spider-Man trivia make it clear that losing you to a competitor would be a grave mistake. And unlike the Daily Bullhorn, we pay our photographers.","",
-"Please let us know at your earliest convenience whether you accept. We can't wait to have you on the team.","",
-"Sincerely,","________________"].join("\n");
+"After careful review of your application, we are pleased to offer you a position with the Great Gotham Challenge. Furthermore, we have decided to raise your starting salary to 40 million dollars per year. Please let us know if you would like more money though.","",
+"Best,","Your Humble Cluemasters"].join("\n");
 const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("kevpalermo@gmail.com")+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 
 function party(){
@@ -175,7 +169,7 @@ f.addEventListener("submit",e=>{
     document.getElementById("party").addEventListener("pointerdown",()=>{if(song.paused)tryPlay()});
     setTimeout(()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();
       setTimeout(()=>{if(song.paused)pb.hidden=false},1500);
-      setTimeout(()=>{location.href=gmail},7000)},1200);
+      setTimeout(()=>{location.href=gmail},12000)},1200);
   }
 });
 a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
