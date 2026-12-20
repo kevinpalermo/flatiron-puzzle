@@ -89,6 +89,7 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         <option value="video">I've watched the video. What do I do now?</option>
         <option value="skip">I can't solve the slide puzzle, or I just don't want to.</option>
         <option value="4">I solved the slide puzzle but I don't know what I should do with it</option>
+        <option value="ao3">I'm at the site but I don't know where I'm supposed to go.</option>
         <option value="5">I found the story but I can't figure out what I need to find.</option>
       </select>
       <p id="hint" class="hint" aria-live="polite"></p>
@@ -118,6 +119,7 @@ const hints={
   "3":"Look closely at the link you decoded: it says \u201chire-kevin.\u201d Where on a newspaper's site would you go to get hired?",
   "video":"Do what G. Gordon said. Shoot an email to the fired photographer.",
   "4":"Take a look at how the photos of Arachnoman are arranged. They spell out the name of a website that will be very familiar to you if you never got laid in high school.",
+  "ao3":"You should now be at a website called AO3 (Archive of Our Own). You may have recently met someone with an account on there. See what happens if you enter their pen name into the search bar.",
   "5":"Read the story carefully. Pay close attention to how each paragraph begins."
 };
 const b=document.getElementById("hintBtn"),pn=document.getElementById("hintPanel"),sel=document.getElementById("stuck"),out=document.getElementById("hint");
