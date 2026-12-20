@@ -158,7 +158,7 @@ f.addEventListener("submit",e=>{
   const ok=sha(v)===H;
   m.className=ok?"msg ok":"msg";
   a.classList.toggle("ok",ok);
-  m.textContent=ok?"Correct. Well solved.":"Not quite. Try again.";
+  m.textContent=ok?"":"Not quite. Try again.";
   if(ok){
     a.disabled=true;
     const song=document.getElementById("song");
@@ -167,9 +167,9 @@ f.addEventListener("submit",e=>{
     tryPlay();
     pb.addEventListener("click",tryPlay);
     document.getElementById("party").addEventListener("pointerdown",()=>{if(song.paused)tryPlay()});
-    setTimeout(()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();
+    (()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();
       setTimeout(()=>{if(song.paused)pb.hidden=false},1500);
-      setTimeout(()=>{location.href=gmail},12000)},1200);
+      setTimeout(()=>{location.href=gmail},12000)})();
   }
 });
 a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
