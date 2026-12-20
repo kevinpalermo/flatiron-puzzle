@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flatiron puzzle</title>
-<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer leads to a fireworks celebration page. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
+<meta name="claude:search" content="A single-screen puzzle clue page. Players read a riddle about a famous building, decode a short encrypted line, and type an answer that the page checks; a correct answer plays music and shows a YOU DID IT! celebration with fireworks. An Ask for hint button opens a dropdown of where you are stuck and shows a hint for each, including a picture of the solved slide puzzle. Black background, gold art-deco KP monogram inside open rings and a white serif cipher line, like a puzzle hunt or escape room clue portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
@@ -40,6 +40,12 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .hint:empty{display:none}
 .hint-img{display:block;width:100%;height:auto;margin-top:16px;border-radius:4px}
 .hint-img[hidden]{display:none}
+#party{position:fixed;inset:0;background:#000;z-index:10}
+#party[hidden]{display:none}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ptext{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;pointer-events:none}
+.ptext h2{margin:0;font:500 clamp(40px,11vw,120px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.04em;color:#e6d3a0;text-shadow:0 0 24px rgba(0,0,0,.9),0 0 2px #000}
+.ptext p{margin:22px auto 0;max-width:34ch;font-size:clamp(17px,2.4vw,22px);line-height:1.5;color:#eee;text-shadow:0 0 12px #000,0 0 2px #000}
 </style>
 </head>
 <body>
@@ -97,8 +103,55 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     </div>
   </section>
 </main>
+<section id="party" hidden>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="ptext">
+    <h2>YOU DID IT!</h2>
+    <p>I am proud of you and I apologize for making you read softcore slash fiction.</p>
+  </div>
+</section>
+<audio id="song" src="audio/vengabus.mp3" preload="auto"></audio>
 <script>{
 const H="1c1i6nlijhp";
+
+const subject="Offer of Employment: Kevin Palermo";
+const body=["Dear Kevin,","",
+"After careful review of your application (which, admittedly, involved decoding a cipher, watching a recruitment video, solving a slide puzzle and reading some fan fiction), we are delighted to offer you a position with our organization.","",
+"Position: ________________",
+"Start date: ________________",
+"Annual salary: $________________ (negotiable, upward only)",
+"Benefits: Full health coverage, generous paid time off, and a turkey on rye whenever you want one (mayo optional, no judgment)","",
+"Your talents in puzzle design, web development and Spider-Man trivia make it clear that losing you to a competitor would be a grave mistake. And unlike the Daily Bullhorn, we pay our photographers.","",
+"Please let us know at your earliest convenience whether you accept. We can't wait to have you on the team.","",
+"Sincerely,","________________"].join("\n");
+const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("kevpalermo@gmail.com")+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+
+function party(){
+const cv=document.getElementById("sky"),cx=cv.getContext("2d");
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+
+const colors=["#f4e4b0","#ffffff","#e8b44a","#ff5a4e","#5fd3c6","#ffd36e"];
+const rockets=[],sparks=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function launch(){rockets.push({x:rnd(W*.15,W*.85),y:H,vx:rnd(-1,1),vy:-Math.sqrt(2*.18*rnd(H*.5,H*.82)),c:colors[Math.floor(Math.random()*colors.length)]})}
+function burst(r){const n=Math.round(rnd(60,100)),sp=rnd(3,6);for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=sp*rnd(.6,1);sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:rnd(.009,.016),c:Math.random()<.2?"#fff":r.c})}}
+function still(){cx.fillStyle="#000";cx.fillRect(0,0,W,H);for(let k=0;k<5;k++){const r={x:rnd(W*.1,W*.9),y:rnd(H*.1,H*.5),c:colors[k%colors.length]};for(let i=0;i<70;i++){const a=Math.PI*2*i/70,d=rnd(30,90);cx.fillStyle=r.c;cx.fillRect(r.x+Math.cos(a)*d,r.y+Math.sin(a)*d,2,2)}}}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){still();addEventListener("resize",still)}
+else{
+  let t=0;
+  function frame(){
+    cx.fillStyle="rgba(0,0,0,0.16)";cx.fillRect(0,0,W,H);
+    if(t++%28===0||Math.random()<.02)launch();
+    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.18;cx.fillStyle=r.c;cx.fillRect(r.x-1.5,r.y-1.5,3,3);if(r.vy>=-1){burst(r);rockets.splice(i,1)}}
+    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vx*=.985;s.vy=s.vy*.985+.06;s.life-=s.d;if(s.life<=0){sparks.splice(i,1);continue}cx.globalAlpha=s.life;cx.fillStyle=s.c;cx.fillRect(s.x-1.5,s.y-1.5,3,3)}
+    cx.globalAlpha=1;requestAnimationFrame(frame)}
+  for(let k=0;k<3;k++)setTimeout(launch,k*250);
+  requestAnimationFrame(frame);
+}
+
+}
 const f=document.getElementById("f"),a=document.getElementById("answer"),m=document.getElementById("msg");
 function sha(t,seed=7){let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(const c of t){const k=c.charCodeAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
 f.addEventListener("submit",e=>{
@@ -109,7 +162,12 @@ f.addEventListener("submit",e=>{
   m.className=ok?"msg ok":"msg";
   a.classList.toggle("ok",ok);
   m.textContent=ok?"Correct. Well solved.":"Not quite. Try again.";
-  if(ok){a.disabled=true;setTimeout(()=>{location.href="congrats.html"},1200)}
+  if(ok){
+    a.disabled=true;
+    const song=document.getElementById("song");
+    song.play().catch(()=>{const go=()=>{song.play().catch(()=>{});removeEventListener("pointerdown",go)};addEventListener("pointerdown",go)});
+    setTimeout(()=>{document.getElementById("party").hidden=false;document.body.style.overflow="hidden";party();setTimeout(()=>{location.href=gmail},7000)},1200);
+  }
 });
 a.addEventListener("input",()=>{if(!a.classList.contains("ok"))m.textContent=""});
 }</script>
